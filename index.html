@@ -46,6 +46,69 @@
   header {
     margin-bottom: 48px;
     animation: fadeUp 0.8s ease both;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  /* ── Photo with Jelly ── */
+  .photo {
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .photo img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--divider);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .photo img:hover { transform: scale(1.04); }
+
+  .photo-caption,
+  .lightbox-caption {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 26, 26, 0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    cursor: pointer;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox figure {
+    background: var(--paper);
+    padding: 14px 14px 10px;
+    border-radius: 6px;
+    text-align: center;
+    max-width: 90vw;
+  }
+
+  .lightbox img {
+    display: block;
+    max-width: calc(90vw - 28px);
+    max-height: 75vh;
+    border-radius: 3px;
+  }
+
+  .lightbox-caption {
+    font-size: 0.9rem;
+    margin-top: 8px;
   }
 
   header h1 {
@@ -272,6 +335,8 @@
   @media (max-width: 600px) {
     .page { padding: 36px 20px 60px; }
     header h1 { font-size: 2rem; }
+    header { flex-direction: column-reverse; align-items: flex-start; }
+    .photo img { width: 96px; height: 96px; }
     .quote-card { padding: 20px 22px; }
     .quote-text { font-size: 1.05rem; }
     .entry-header { flex-direction: column; }
@@ -282,8 +347,14 @@
 <div class="page">
 
   <header>
-    <h1>Tianchen Zhao / 赵天宸</h1>
-    <div class="subtitle">PhD student · Department of Mathematics · University of Exeter</div>
+    <div class="header-text">
+      <h1>Tianchen Zhao / 赵天宸</h1>
+      <div class="subtitle">PhD student · Department of Mathematics · University of Exeter</div>
+    </div>
+    <figure class="photo">
+      <img src="images/me-with-jelly.jpg" alt="Me with Jelly" onclick="openLightbox()">
+      <figcaption class="photo-caption">me with Jelly</figcaption>
+    </figure>
   </header>
 
   <!-- ✨ Random quote card ✨ -->
@@ -449,7 +520,27 @@
 
 </div>
 
+<!-- Pop-up shown when the photo is clicked -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <figure>
+    <img src="images/jelly-biting-me.jpg" alt="Jelly biting me">
+    <figcaption class="lightbox-caption">actually Jelly is biting me</figcaption>
+  </figure>
+</div>
+
 <script>
+  function openLightbox() {
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
   const quotes = [
     "If you write if when you mean only if I will physically hurt you. — Richard Thomas, annually",
     "It's the functor of points, stupid! — Me to myself",
